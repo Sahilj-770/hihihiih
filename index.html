@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCycle - E-Waste Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-brand">
+                <span>♻️</span> EcoCycle
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="guidelines.html" class="nav-link">E-Waste Guidelines</a>
+                
+                <div id="dynamic-nav-links" class="flex items-center gap-4"></div>
+                
+                <div id="auth-buttons" class="flex items-center gap-4">
+                    <a href="login.html" class="nav-link">Log in</a>
+                    <a href="signup.html" class="btn btn-primary">Sign up</a>
+                </div>
+                
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="section" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color); padding-top: 6rem; padding-bottom: 6rem;">
+            <div class="container text-center">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">Transform Your E-Waste <br><span style="color: var(--accent-green);">Into Sustainable Value</span></h1>
+                <p style="font-size: 1.25rem; max-width: 800px; margin: 0 auto 2rem auto;">
+                    EcoCycle is the premier platform connecting individuals and businesses. Responsibly sell mass e-waste, harvest usable parts from old appliances, and contribute to a greener future.
+                </p>
+                <div class="flex justify-center gap-4 mt-8">
+                    <a href="signup.html" class="btn btn-primary" style="font-size: 1.125rem; padding: 0.75rem 2rem;">Get Started</a>
+                    <a href="guidelines.html" class="btn btn-secondary" style="font-size: 1.125rem; padding: 0.75rem 2rem;">View Guidelines</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card text-center">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚚</div>
+                        <h3 style="font-size: 1.25rem;">Mass E-Waste Pickup</h3>
+                        <p>Easily schedule pickups for large quantities of e-waste. We connect you directly with certified recycling businesses.</p>
+                    </div>
+                    <div class="card text-center">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🧮</div>
+                        <h3 style="font-size: 1.25rem;">Appliance Valuation</h3>
+                        <p>Sell old appliances. We provide fair valuations based on harvestable parts versus scrap materials.</p>
+                    </div>
+                    <div class="card text-center">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+                        <h3 style="font-size: 1.25rem;">Certified Businesses</h3>
+                        <p>Businesses can access our portal to bid on and purchase mass e-waste streams from verified sources securely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Educational Dialogue Section -->
+        <section class="section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+            <div class="container">
+                <div class="text-center mb-8">
+                    <h2 style="color: var(--accent-green); text-transform: uppercase; font-size: 0.875rem; letter-spacing: 0.05em;">Environmental Impact</h2>
+                    <h3 style="font-size: 2.25rem; margin-top: 0.5rem;">Professional Dialogue on E-Waste Avoidance</h3>
+                    <p style="font-size: 1.125rem; max-width: 800px; margin: 1rem auto;">
+                        As a responsible consumer, mitigating electronic waste begins long before disposal. Consider these professional practices to extend device lifecycle and minimize environmental footprint.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mt-8">
+                    <div class="card" style="background: transparent; border: none; box-shadow: none;">
+                        <h4 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--accent-green);">🌱</span> Prolonging Device Lifespan
+                        </h4>
+                        <ul style="margin-top: 1rem; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;"><strong>Regular Maintenance:</strong> Keep devices clean, update software regularly, and manage battery health to prevent premature obsolescence.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Repair over Replace:</strong> When a component fails, consult authorized repair centers before opting for a complete replacement.</li>
+                            <li><strong>Modular Upgrades:</strong> Opt for electronics that allow memory or storage expansion rather than purchasing entirely new systems.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card" style="background: transparent; border: none; box-shadow: none;">
+                        <h4 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--accent-blue);">💡</span> Conscious Consumption
+                        </h4>
+                        <ul style="margin-top: 1rem; padding-left: 1.5rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.5rem;"><strong>Evaluate Necessity:</strong> Assess whether a new electronic purchase is fundamentally required or driven by consumer trends.</li>
+                            <li style="margin-bottom: 0.5rem;"><strong>Refurbished Equipment:</strong> Consider certified refurbished electronics which offer equivalent performance at a reduced environmental cost.</li>
+                            <li><strong>Proper End-of-Life Planning:</strong> When a device reaches its absolute end of utility, utilize certified recycling platforms like EcoCycle rather than standard waste streams.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

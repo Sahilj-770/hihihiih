@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Portal - EcoCycle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .listing-card {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+
+        .listing-card:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .listing-card:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.625rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-green {
+            background-color: rgba(34, 197, 94, 0.1);
+            color: var(--accent-green-hover);
+        }
+
+        .badge-gray {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .listing-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-brand">
+                <span>♻️</span> EcoCycle
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="guidelines.html" class="nav-link">E-Waste Guidelines</a>
+                <div id="dynamic-nav-links" class="flex items-center gap-4"></div>
+                <div id="auth-buttons" class="flex items-center gap-4">
+                    <!-- Handled by auth.js -->
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="section" style="padding-top: 2rem;">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Business Portal</h1>
+                <p>Browse and acquire mass e-waste streams for your recycling or refurbishing facility.</p>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div class="flex items-center justify-between" style="padding: 1.5rem; border-bottom: 1px solid var(--border-color); background-color: var(--bg-secondary);">
+                    <h2 style="font-size: 1.125rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: var(--accent-blue);">📦</span> Available Mass E-Waste Streams
+                    </h2>
+                    <span id="available-count" style="font-size: 0.875rem; color: var(--text-secondary);">
+                        Loading...
+                    </span>
+                </div>
+
+                <div id="listings-container">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Mock listings data
+        const initialListings = [
+            {
+                id: 'LST-001',
+                type: 'Mixed IT Equipment',
+                quantityKg: 500,
+                location: 'Downtown Tech Park, City Center',
+                datePosted: '2023-10-24',
+                status: 'Available',
+                description: 'Decommissioned server racks, obsolete switches, and approx 200kg of mixed cat6 cabling.'
+            },
+            {
+                id: 'LST-002',
+                type: 'Consumer Electronics & Batteries',
+                quantityKg: 150,
+                location: 'Residential Suburbs, North District',
+                datePosted: '2023-10-23',
+                status: 'Available',
+                description: 'Collection from residential recycling drive. Mixed smartphones, laptops, and various small appliances.'
+            },
+            {
+                id: 'LST-003',
+                type: 'Scrap Metal & Appliance Shells',
+                quantityKg: 1200,
+                location: 'Industrial Estate, South Zone',
+                datePosted: '2023-10-21',
+                status: 'Claimed',
+                description: 'Stripped washing machine and refrigerator chassis. Pure raw scrap value.'
+            }
+        ];
+
+        // Get from localStorage or set initial
+        let listings = JSON.parse(localStorage.getItem('mockListings'));
+        if (!listings) {
+            listings = initialListings;
+            localStorage.setItem('mockListings', JSON.stringify(listings));
+        }
+
+        function renderListings() {
+            const container = document.getElementById('listings-container');
+            const availableCount = document.getElementById('available-count');
+            
+            container.innerHTML = '';
+            let count = 0;
+
+            listings.forEach(listing => {
+                if (listing.status === 'Available') count++;
+
+                const statusBadgeClass = listing.status === 'Available' ? 'badge-green' : 'badge-gray';
+                
+                const html = `
+                    <div class="listing-card">
+                        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div style="flex: 1;">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <span style="font-family: monospace; font-size: 0.875rem; color: var(--text-secondary); background-color: var(--bg-primary); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">
+                                        ${listing.id}
+                                    </span>
+                                    <h3 style="font-size: 1.125rem;">${listing.type}</h3>
+                                    <span class="badge ${statusBadgeClass}">${listing.status}</span>
+                                </div>
+                                
+                                <p style="font-size: 0.875rem; margin-bottom: 1rem;">${listing.description}</p>
+                                
+                                <div class="listing-meta">
+                                    <div class="flex items-center gap-2">
+                                        <span>⚖️</span>
+                                        <strong style="color: var(--text-primary);">${listing.quantityKg} kg</strong>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span>📍</span>
+                                        <span>${listing.location}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span>📅</span>
+                                        <span>Posted: ${listing.datePosted}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col gap-2" style="min-width: 140px;">
+                                ${listing.status === 'Available' ? `
+                                    <button onclick="claimListing('${listing.id}')" class="btn btn-blue w-full">Claim Stream</button>
+                                ` : `
+                                    <button disabled class="btn w-full" style="background-color: var(--bg-primary); color: var(--text-secondary); border: 1px solid var(--border-color); cursor: not-allowed;">Claimed</button>
+                                `}
+                                <button class="btn btn-secondary w-full">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += html;
+            });
+
+            availableCount.textContent = `Showing ${count} available listings`;
+        }
+
+        // Global function for onclick attribute
+        window.claimListing = function(id) {
+            if (confirm(`Are you sure you want to claim listing ${id}? You will be responsible for the pickup logistics.`)) {
+                listings = listings.map(item => 
+                    item.id === id ? { ...item, status: 'Claimed' } : item
+                );
+                localStorage.setItem('mockListings', JSON.stringify(listings));
+                renderListings();
+                alert(`Listing ${id} successfully claimed. Contact details have been sent to your email.`);
+            }
+        };
+
+        // Initial render
+        renderListings();
+    </script>
+</body>
+</html>

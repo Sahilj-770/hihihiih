@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidelines - EcoCycle</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-brand">
+                <span>♻️</span> EcoCycle
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="guidelines.html" class="nav-link">E-Waste Guidelines</a>
+                
+                <div id="dynamic-nav-links" class="flex items-center gap-4"></div>
+                
+                <div id="auth-buttons" class="flex items-center gap-4">
+                    <a href="login.html" class="nav-link">Log in</a>
+                    <a href="signup.html" class="btn btn-primary">Sign up</a>
+                </div>
+                
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding: 4rem 0; min-height: calc(100vh - 70px);">
+        <div class="container" style="max-width: 900px;">
+            <div class="text-center mb-8">
+                <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">E-Waste Guidelines</h1>
+                <p style="font-size: 1.125rem;">Professional guidelines detailing accepted e-waste categories and non-reusable scrap.</p>
+            </div>
+
+            <!-- Accepted Items -->
+            <div class="card" style="margin-bottom: 2rem; padding: 0; overflow: hidden;">
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color); background-color: var(--bg-secondary);">
+                    <h3 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--accent-green);">✅</span> Accepted E-Waste for Sale or Harvest
+                    </h3>
+                    <p style="font-size: 0.875rem;">Items in this category have measurable market value. They can be sold directly or dismantled for reusable parts.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6" style="padding: 1.5rem;">
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem;">Consumer Electronics</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.25rem;">Smartphones and Tablets (functional or damaged)</li>
+                            <li style="margin-bottom: 0.25rem;">Laptops and Desktop Computers</li>
+                            <li style="margin-bottom: 0.25rem;">Monitors (LCD/LED) and Televisions</li>
+                            <li>Gaming Consoles and Controllers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem;">Large Appliances</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.25rem;">Washing Machines & Dryers</li>
+                            <li style="margin-bottom: 0.25rem;">Refrigerators & Freezers</li>
+                            <li style="margin-bottom: 0.25rem;">Air Conditioners & HVAC units</li>
+                            <li>Microwaves and Ovens</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem;">IT & Server Equipment</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.25rem;">Enterprise Servers and Racks</li>
+                            <li style="margin-bottom: 0.25rem;">Network Switches and Routers</li>
+                            <li style="margin-bottom: 0.25rem;">Uninterruptible Power Supplies (UPS)</li>
+                            <li>Hard Drives and SSDs (Secure wiping required)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem;">Component Harvest (Valuable)</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.25rem;">Motherboards and RAM modules</li>
+                            <li style="margin-bottom: 0.25rem;">CPUs and GPUs</li>
+                            <li style="margin-bottom: 0.25rem;">Compressors from refrigeration units</li>
+                            <li>Copper wiring and high-grade cabling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-Reusable and Prohibited Items -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border-color); background-color: var(--bg-secondary);">
+                    <h3 style="font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--error-text);">❌</span> Non-Reusable Scrap & Prohibited Items
+                    </h3>
+                    <p style="font-size: 0.875rem;">The following items are considered non-reusable scrap. Their valuation is based solely on raw material weight, or they are prohibited entirely due to hazardous materials.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6" style="padding: 1.5rem;">
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem;">Non-Reusable Scrap (Weight Value Only)</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            <li style="margin-bottom: 0.25rem;">Shattered or significantly degraded plastic casings</li>
+                            <li style="margin-bottom: 0.25rem;">Rusted or heavily corroded metal frames</li>
+                            <li style="margin-bottom: 0.25rem;">Exhausted alkaline and lead-acid batteries</li>
+                            <li style="margin-bottom: 0.25rem;">Stripped low-grade wire casings</li>
+                            <li>Irreparably damaged CRT monitors (bare glass)</li>
+                        </ul>
+                        <div style="margin-top: 1rem; padding: 1rem; background-color: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 0.375rem;">
+                            <p style="font-size: 0.875rem; color: var(--text-primary); margin: 0;">
+                                <strong style="color: var(--accent-blue);">Scrap Valuation Policy:</strong> Non-reusable e-waste is valued at baseline commodity pricing (per kilogram) for its extractable metals, rather than functional component value.
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.75rem; color: var(--error-text);">Prohibited / Hazardous Items</h4>
+                        <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--error-text);">
+                            <li style="margin-bottom: 0.25rem;">Leaking batteries of any chemistry</li>
+                            <li style="margin-bottom: 0.25rem;">Items containing asbestos or PCBs</li>
+                            <li style="margin-bottom: 0.25rem;">Medical devices with biological contamination</li>
+                            <li style="margin-bottom: 0.25rem;">Radioactive materials (e.g., old smoke detectors)</li>
+                            <li>Unvented Freon/refrigerant containers</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-secondary);">
+                            Prohibited items require specialized hazmat disposal and cannot be processed through standard EcoCycle pickup channels.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

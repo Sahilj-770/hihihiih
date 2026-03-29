@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - EcoCycle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .role-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .role-btn:hover {
+            border-color: var(--accent-blue);
+            background-color: rgba(56, 189, 248, 0.05);
+        }
+
+        .role-btn.active {
+            border-color: var(--accent-blue);
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+        }
+
+        [data-theme="dark"] .role-btn.active {
+            background-color: rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue-hover);
+        }
+
+        .role-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-brand">
+                <span>♻️</span> EcoCycle
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="guidelines.html" class="nav-link">E-Waste Guidelines</a>
+                <div id="dynamic-nav-links" class="flex items-center gap-4"></div>
+                <div id="auth-buttons" class="flex items-center gap-4">
+                    <a href="login.html" class="nav-link">Log in</a>
+                    <a href="signup.html" class="btn btn-primary">Sign up</a>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex items-center justify-center" style="min-height: calc(100vh - 70px); background-color: var(--bg-primary);">
+        <div class="card" style="width: 100%; max-width: 400px; margin: 2rem;">
+            <div class="text-center mb-6">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">👤</div>
+                <h2>Create your account</h2>
+                <p style="font-size: 0.875rem;">Join EcoCycle today</p>
+            </div>
+
+            <div id="signup-error" class="error-msg"></div>
+
+            <form id="signup-form">
+                <!-- Role Selection -->
+                <div class="flex gap-4 mb-6">
+                    <button type="button" class="role-btn active" id="btn-role-user" onclick="selectRole('user')">
+                        <span class="role-icon">👤</span>
+                        <span style="font-size: 0.875rem; font-weight: 500;">Regular User</span>
+                    </button>
+                    <button type="button" class="role-btn" id="btn-role-business" onclick="selectRole('business')">
+                        <span class="role-icon">🏢</span>
+                        <span style="font-size: 0.875rem; font-weight: 500;">Business</span>
+                    </button>
+                </div>
+                <!-- Hidden input to store role -->
+                <input type="hidden" id="selected-role" value="user">
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter password" required>
+                </div>
+                <div class="form-group mb-6">
+                    <label for="confirm-password" class="form-label">Confirm Password</label>
+                    <input type="password" id="confirm-password" class="form-control" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="btn btn-blue w-full" style="padding: 0.75rem;">Sign Up</button>
+            </form>
+
+            <div class="text-center mt-6">
+                <p style="font-size: 0.875rem;">Already have an account? <a href="login.html" style="color: var(--accent-blue);">Log in</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/theme.js"></script>
+    <script>
+        // Inline script for role selection toggling
+        function selectRole(role) {
+            document.getElementById('selected-role').value = role;
+            
+            if (role === 'user') {
+                document.getElementById('btn-role-user').classList.add('active');
+                document.getElementById('btn-role-business').classList.remove('active');
+            } else {
+                document.getElementById('btn-role-business').classList.add('active');
+                document.getElementById('btn-role-user').classList.remove('active');
+            }
+        }
+    </script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
